@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Know Yourselves Better!</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <ul class="navbar-links">
+        <li>
+          <a href="#container-1">Home</a>
+        </li>
+        <li>
+          <a href="#container-2">What is MBTI?</a>
+        </li>
+        <li>
+          <a href="#section-3">Personality Types</a>
+        </li>
+        <li>
+          <a href="#container-4">Games</a>
+        </li>
+        <li>
+          <a href="#container-5">About Us</a>
+        </li>
+        <li>
+          <a href="#container-6">Contact Us</a>
+        </li>
+      </ul>
+      <div class="navbar-actions">
+        <button
+          class="navbar-login-btn"
+          onclick="window.open('../../../simple-auth-demo/simple-auth-demo/login.html','_blank')"
+        >
+          Login
+        </button>
+        <button
+          class="navbar-register-btn"
+          onclick="window.open('../../../simple-auth-demo/simple-auth-demo/register.html', '_blank')"
+        >
+          Sign Up
+        </button>
+      </div>
+    </nav>
+
+    <div id="container-1">
+      <div id="section-1">
+        <div id="welcome-content-card">
+          <img
+            id="welcomeimg"
+            src="../../assets/images/home.png"
+            alt="welcome"
+          />
+          <div id="text">
+            <h1>Know Yourselves<span> Better!</span></h1>
+            <h3>The MBTI Testing Website</h3>
+            <p>
+              “Unlock Your Personality. Connect Better.”<br />
+              Take our MBTI tests, explore all 16 types, and enjoy fun quizzes
+              that help you understand yourself and others. Discover your
+              strengths, improve communication, and make every connection
+              meaningful!
+            </p>
+            <button onclick="window.location.href='../MainTest/index.html';">
+              Start the Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What is MBTI?-->
+    <div id="container-2">
+      <div id="section-2">
+        <div class="col-1">
+          <div class="MBTI-title">
+            <h2>
+              What is
+              <span id="MBTI">MBTI?</span>
+            </h2>
+          </div>
+          <p>
+            The Myers-Briggs Type Indicator (MBTI) is a personality framework
+            that identifies 16 different types based on how people perceive the
+            world and make decisions. It helps you understand your natural
+            strengths, preferences, and tendencies, improving self-awareness,
+            communication, and personal growth. MBTI is a GUIDE, not a label to
+            better understand yourself and others.
+          </p>
+
+          <button id="learnmore">
+            <a
+              href="https://www.simplypsychology.org/the-myers-briggs-type-indicator.html"
+              target="_blank"
+              >Learn More</a
+            >
+          </button>
+        </div>
+
+        <div class="col-3">
+          <img
+            src="../../assets/images/what is MBTI scientist.png"
+            alt="scientist"
+          />
+        </div>
+
+        <div class="col-2">
+          <img src="../../assets/images/what is MBTI artist.png" alt="artist" />
+        </div>
+      </div>
+    </div>
+
+    <div id="section-3">
+      <h2 id="type-title">16 Personality Types</h2>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/INTJ.png" alt="INTJ" />
+                <div class="meta">
+                  <h2 id="subtitle">INTJ</h2>
+                  <p>The Architect</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    INTJs are strategic thinkers with a clear vision for the
+                    future. They enjoy planning, solving complex problems, and
+                    achieving goals with precision. Independent and confident,
+                    they approach challenges logically and creatively, always
+                    seeking improvement.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/INTP.png" alt="INTP" />
+                <div class="meta">
+                  <h2 id="subtitle">INTP</h2>
+                  <p>The Logician</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    INTPs are curious thinkers who love exploring ideas and
+                    theories. They enjoy understanding how things work and often
+                    see patterns others miss. Independent and analytical, they
+                    approach challenges with creativity and logical
+                    problem-solving.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ENTJ.png" alt="ENTJ" />
+                <div class="meta">
+                  <h2 id="subtitle">ENTJ</h2>
+                  <p>The Commander</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ENTJs are natural leaders who thrive on challenges.
+                    Organized and decisive, they enjoy planning, directing
+                    teams, and achieving ambitious goals. Confident and
+                    strategic, they focus on efficiency and inspire others with
+                    their vision and drive.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ENTP.png" alt="ENTP" />
+                <div class="meta">
+                  <h2 id="subtitle">ENTP</h2>
+                  <p>The Debater</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ENTPs are energetic and inventive, always looking for new
+                    ideas and opportunities. They love debating, brainstorming,
+                    and exploring possibilities. Quick-witted and curious, they
+                    enjoy challenges that let them think creatively and push
+                    boundaries.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/INFJ.png" alt="INFJ" />
+                <div class="meta">
+                  <h2 id="subtitle">INFJ</h2>
+                  <p>The Advocate</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    INFJs are insightful and compassionate, often seeking to
+                    help others. They value meaningful connections and focus on
+                    personal growth. Creative and determined, they are guided by
+                    principles and intuition, striving to make a positive impact
+                    in the world.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/INFP.png" alt="INFP" />
+                <div class="meta">
+                  <h2 id="subtitle">INFP</h2>
+                  <p>The Mediator</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    INFPs are imaginative and idealistic, driven by values and
+                    empathy. They enjoy exploring ideas and understanding
+                    people. Gentle and flexible, they are creative
+                    problem-solvers who seek harmony and strive to make the
+                    world a better place.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ENFJ.png" alt="ENFJ" />
+                <div class="meta">
+                  <h2 id="subtitle">ENFJ</h2>
+                  <p>The Protagonist</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ENFJs are charismatic leaders who value relationships and
+                    collaboration. They inspire and guide others with warmth and
+                    confidence. Focused on shared goals, they balance empathy
+                    with organization to make positive changes and support those
+                    around them.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ENFP.png" alt="ENFP" />
+                <div class="meta">
+                  <h2 id="subtitle">ENFP</h2>
+                  <p>The Campaigner</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ENFPs are enthusiastic, creative, and social, always
+                    exploring possibilities. They enjoy connecting with people
+                    and inspiring others with ideas. Curious and energetic, they
+                    approach life with optimism, seeking adventure and
+                    meaningful experiences.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ISTJ.png" alt="ISTJ" />
+                <div class="meta">
+                  <h2 id="subtitle">ISTJ</h2>
+                  <p>The Logistician</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ISTJs are responsible, practical, and detail-oriented. They
+                    value traditions, order, and efficiency, and excel at
+                    organizing tasks and systems. Dependable and focused, they
+                    approach work and life with precision, ensuring things run
+                    smoothly and reliably.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ISFJ.png" alt="ISFJ" />
+                <div class="meta">
+                  <h2 id="subtitle">ISFJ</h2>
+                  <p>The Defender</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ISFJs are caring, dependable, and detail-focused, often
+                    putting others' needs first. They value harmony and
+                    responsibility, creating stability for those around them.
+                    Thoughtful and practical, they approach life with loyalty,
+                    compassion, and steady support.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ESTJ.png" alt="ESTJ" />
+                <div class="meta">
+                  <h2 id="subtitle">ESTJ</h2>
+                  <p>The Executive</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ESTJs are organized, practical leaders who enjoy structure
+                    and efficiency. They value rules, responsibility, and
+                    results, guiding teams with clarity and confidence.
+                    Dependable and driven, they focus on achieving goals while
+                    keeping systems and processes in order.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ESFJ.png" alt="ESFJ" />
+                <div class="meta">
+                  <h2 id="subtitle">ESFJ</h2>
+                  <p>The Consul</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ESFJs are warm, social, and cooperative. They enjoy helping
+                    others and creating harmony in groups. Organized and
+                    attentive, they value traditions and relationships, ensuring
+                    everyone feels included and supported while achieving shared
+                    goals.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ISTP.png" alt="ISTP" />
+                <div class="meta">
+                  <h2 id="subtitle">ISTP</h2>
+                  <p>The Virtuoso</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ISTPs are adaptable, practical, and action-oriented. They
+                    enjoy hands-on activities and problem-solving in the moment.
+                    Curious and independent, they approach challenges with logic
+                    and creativity, often finding clever solutions in unexpected
+                    ways.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ISFP.png" alt="ISFP" />
+                <div class="meta">
+                  <h2 id="subtitle">ISFP</h2>
+                  <p>The Adventurer</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ISFPs are gentle, creative, and free-spirited. They
+                    appreciate beauty and seek new experiences, often expressing
+                    themselves through art or action. Flexible and kind, they
+                    value personal freedom while being deeply considerate of
+                    others’ feelings.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ESTP.png" alt="ESTP" />
+                <div class="meta">
+                  <h2 id="subtitle">ESTP</h2>
+                  <p>The Entrepreneur</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ESTPs are energetic, practical, and bold. They enjoy taking
+                    risks and exploring opportunities in the moment. Observant
+                    and flexible, they adapt quickly to change, acting
+                    decisively and encouraging others to engage with life
+                    actively and confidently.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="type-card">
+              <div class="front">
+                <img src="../../assets/images/ESFP.png" alt="ESFP" />
+                <div class="meta">
+                  <h2 id="subtitle">ESFP</h2>
+                  <p>The Entertainer</p>
+                </div>
+                <button class="flip-btn">Read More</button>
+              </div>
+              <div class="back">
+                <div class="content">
+                  <p>
+                    ESFPs are lively, social, and spontaneous, loving fun and
+                    new experiences. They thrive in dynamic environments,
+                    engaging others with warmth and energy. Observant and
+                    playful, they enjoy connecting with people and making life
+                    enjoyable for everyone around them.
+                  </p>
+                </div>
+                <button class="flip-btn">Back</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+
+    <div id="container-4">
+      <div class="gradient">
+        <div id="section-4">
+          <div class="game-content">
+            <h2>Games <span>and</span> Quizzes</h2>
+            <p>
+              Explore our fun and interactive MBTI games designed to help you
+              understand personality types in exciting ways. Play, learn, and
+              challenge yourself while uncovering more about the world of MBTI!
+            </p>
+
+            <p>Ready to challenge yourself and learn more about MBTI?</p>
+            <button
+              onclick="window.location.href='../Games/all game layout/game.html';"
+            >
+              Start Trying
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="container-5">
+      <div class="section-5">
+        <div class="abt-1">
+          <img src="../../assets/images/about us.png" />
+        </div>
+        <div class="abt-2">
+          <p>
+            "At Know Yourself Better!", we believe that self-discovery should be
+            both meaningful and fun. Our platform is designed to help you
+            understand yourself on a deeper level while keeping the journey
+            simple and engaging. Start by taking our MBTI-inspired personality
+            test to uncover your unique traits and tendencies. Then, dive into a
+            variety of interactive games that not only entertain but also help
+            you connect the dots between your personality and everyday life.
+          </p>
+
+          <button onclick="window.location.href='../AboutUs/about_us.html';">
+            Explore More
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="container-6">
+      <h1>Contact Us</h1>
+      <div id="section-6">
+        <!-- Left side form -->
+        <div class="form-section">
+          <h2>Send us a message</h2>
+          <p>Do you have a question? or a feedback? Feel free to contact us.</p>
+
+          <div class="form-group">
+            <input type="text" placeholder="Enter your First Name" />
+            <input type="text" placeholder="Enter your Last Name" />
+          </div>
+
+          <div class="form-group">
+            <input type="email" placeholder="Enter your Email" />
+            <input
+              type="text"
+              placeholder="Enter your Contact Number"
+              pattern="09[0-9]{9}"
+              maxlength="11"
+              title="Contact number must start with 09 and be exactly 11 digits"
+            />
+          </div>
+
+          <textarea placeholder="Enter your Message"></textarea>
+          <br /><br />
+          <button>Send a Message</button>
+        </div>
+
+        <!-- Right side contact info -->
+        <div class="info-card">
+          <h3>Hi! We are always here to help you.</h3>
+
+          <div class="contact-option" onclick="callNow()">
+            📞 Hotline: +959670753212
+          </div>
+
+          <div class="contact-option" onclick="callNow()">
+            💬 SMS / WhatsApp: +959670753212
+          </div>
+
+          <div class="email">
+            ✉️ Email: <a href="mailto:Hmmeain@uit.edu.mm">Hmmeain@uit.edu.mm</a>
+          </div>
+
+          <div class="social-icons">
+            <a><i class="fab fa-facebook-f"></i></a>
+            <a><i class="fab fa-instagram"></i></a>
+            <a><i class="fab fa-x-twitter"></i></a>
+            <a><i class="fab fa-tiktok"></i></a>
+            <a><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="container-7">
+      <div id="section-7">
+        <div class="final-row-1">
+          <img src="../../assets/images/final.png" alt="MBTI logo" />
+          <div class="title-text">| Know Yourselves Better!</div>
+          <div class="subscribe-container">
+            <h3>Subscribe to Newsletter</h3>
+            <form id="subscribeForm">
+              <input
+                type="email"
+                id="email"
+                placeholder="   Enter your email ID"
+                required
+              />
+              <button type="submit" id="sus">Subscribe ➜</button>
+            </form>
+            <p id="message"></p>
+          </div>
+        </div>
+
+        <div class="final-row-2">
+          <div class="final-1">
+            <h3>Explore</h3>
+            <h4>Personality Test</h4>
+            <h4>Games and Quizzes</h4>
+            <h4>Learning Resources</h4>
+            <h4>MBTI Types Overview</h4>
+            <h4>Compabtibility Insights</h4>
+            <h4>Self-Discovery Tools</h4>
+          </div>
+          <div class="final-2">
+            <h3>For You</h3>
+            <h4>Your Recent Results</h4>
+            <h4>Suggested Activities</h4>
+            <h4>Recommended Reading</h4>
+            <h4>Favorite Games</h4>
+            <h4>Daily Challenges</h4>
+          </div>
+          <div class="final-3">
+            <h3>Support</h3>
+            <h4>How it Works</h4>
+            <h4>Privacy Policies</h4>
+            <h4>Terms and Conditions</h4>
+            <h4>Account Settings</h4>
+            <h4>Return to Home</h4>
+            <h4>Report an Issue</h4>
+          </div>
+          <div class="final-4">
+            <h3>About Us</h3>
+            <h4>About Us</h4>
+            <h4>Contact Us</h4>
+            <h4>FAQs</h4>
+            <h4>Our Mission</h4>
+            <h4>Team</h4>
+            <h4>Community Guidelines</h4>
+          </div>
+          <div class="final-5">
+            <div class="follow">
+              <h3>Follow Us on</h3>
+              <div class="icons">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+
+            <div class="download">
+              <h3>Download here</h3>
+              <img src="../../assets/images/apple.jpg" alt="Apple" />
+              <img src="../../assets/images/google.jpg" alt="Google" />
+            </div>
+          </div>
+        </div>
+
+        <div class="final-row-3">
+          <p>
+            Copyright &copy; 2025 Group-1 Semester-2 Section-B | University of
+            Information Technology
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="section.js"></script>
+    <script src="../Login/Login.js"></script>
+    <script src="../Register/Register.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="../SectionCollect/app.js"></script>
+  </body>
+</html>

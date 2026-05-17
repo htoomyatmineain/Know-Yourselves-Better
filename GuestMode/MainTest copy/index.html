@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MBTI Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div id="title-page">
+      <img src="../../assets/images/test-title.png" alt="title character" />
+      <div class="title-content">
+        <h1>
+          Ready to test? <br />
+          let's get started!!
+        </h1>
+      </div>
+    </div>
+
+    <div id="quizContainer">
+      <div class="question" id="question1">
+        <h2>Q1: You’re given a mystery box. What’s your first move?</h2>
+        <input type="radio" id="q1a" name="q1" value="S" /><label for="q1a"
+          >Inspect it carefully and look for clues</label
+        >
+        <input type="radio" id="q1b" name="q1" value="N" /><label for="q1b"
+          >Imagine wild theories about what’s inside</label
+        >
+        <input type="radio" id="q1c" name="q1" value="T" /><label for="q1c"
+          >Analyze its purpose logically</label
+        >
+        <input type="radio" id="q1d" name="q1" value="F" /><label for="q1d"
+          >Wonder how it might affect others</label
+        >
+      </div>
+
+
+      <div class="question" id="question2">
+        <h2>Q2: Your friend is upset. How do you respond?</h2>
+        <input type="radio" id="q2a" name="q2" value="F" /><label for="q2a"
+          >Empathize and comfort them emotionally</label
+        >
+        <input type="radio" id="q2b" name="q2" value="T" /><label for="q2b"
+          >Offer logical advice and solutions</label
+        >
+        <input type="radio" id="q2c" name="q2" value="N" /><label for="q2c"
+          >Explore deeper meaning behind their feelings</label
+        >
+        <input type="radio" id="q2d" name="q2" value="S" /><label for="q2d"
+          >Focus on what happened and the facts</label
+        >
+      </div>
+
+      <div class="question" id="question3">
+        <h2>Q3: How do you prefer to plan your day?</h2>
+        <input type="radio" id="q3a" name="q3" value="J" /><label for="q3a"
+          >Create a detailed schedule and stick to it</label
+        >
+        <input type="radio" id="q3b" name="q3" value="P" /><label for="q3b"
+          >Go with the flow and adjust as needed</label
+        >
+        <input type="radio" id="q3c" name="q3" value="E" /><label for="q3c"
+          >Plan around social activities and interactions</label
+        >
+        <input type="radio" id="q3d" name="q3" value="I" /><label for="q3d"
+          >Plan quiet time for reflection and focus</label
+        >
+      </div>
+
+      <div class="question" id="question4">
+        <h2>Q4: When learning something new, you prefer to:</h2>
+        <input type="radio" id="q4a" name="q4" value="S" /><label for="q4a"
+          >Dive in and learn by doing</label
+        >
+        <input type="radio" id="q4b" name="q4" value="N" /><label for="q4b"
+          >Understand the theory before trying</label
+        >
+        <input type="radio" id="q4c" name="q4" value="T" /><label for="q4c"
+          >Break it down into logical steps</label
+        >
+        <input type="radio" id="q4d" name="q4" value="F" /><label for="q4d"
+          >Connect it to personal experiences</label
+        >
+      </div>
+
+      <div class="question" id="question5">
+        <h2>Q5: In a group project, you naturally:</h2>
+        <input type="radio" id="q5a" name="q5" value="E" /><label for="q5a"
+          >Take charge and organize the team</label
+        >
+        <input type="radio" id="q5b" name="q5" value="I" /><label for="q5b"
+          >Support others and contribute quietly</label
+        >
+        <input type="radio" id="q5c" name="q5" value="J" /><label for="q5c"
+          >Create structure and assign roles</label
+        >
+        <input type="radio" id="q5d" name="q5" value="P" /><label for="q5d"
+          >Adapt to whatever role is needed</label
+        >
+      </div>
+
+      <div class="question" id="question6">
+        <h2>Q6: When faced with a challenge, you:</h2>
+        <input type="radio" id="q6a" name="q6" value="T" /><label for="q6a"
+          >Break it down logically and look for patterns</label
+        >
+        <input type="radio" id="q6b" name="q6" value="F" /><label for="q6b"
+          >Trust your instincts and go with your gut</label
+        >
+        <input type="radio" id="q6c" name="q6" value="S" /><label for="q6c"
+          >Focus on what’s worked before</label
+        >
+        <input type="radio" id="q6d" name="q6" value="N" /><label for="q6d"
+          >Think outside the box for new ideas</label
+        >
+      </div>
+
+      <div class="question" id="question7">
+        <h2>Q7: How do you feel about surprises?</h2>
+        <input type="radio" id="q7a" name="q7" value="P" /><label for="q7a"
+          >Love them — they keep life interesting</label
+        >
+        <input type="radio" id="q7b" name="q7" value="J" /><label for="q7b"
+          >Prefer predictability and planning</label
+        >
+        <input type="radio" id="q7c" name="q7" value="E" /><label for="q7c"
+          >Enjoy spontaneous group adventures</label
+        >
+        <input type="radio" id="q7d" name="q7" value="I" /><label for="q7d"
+          >Prefer quiet, planned downtime</label
+        >
+      </div>
+
+      <div class="question" id="question8">
+        <h2>Q8: In conversations, you tend to:</h2>
+        <input type="radio" id="q8a" name="q8" value="I" /><label for="q8a"
+          >Listen more and speak when needed</label
+        >
+        <input type="radio" id="q8b" name="q8" value="E" /><label for="q8b"
+          >Lead the discussion and share ideas freely</label
+        >
+        <input type="radio" id="q8c" name="q8" value="F" /><label for="q8c"
+          >Focus on emotional connection</label
+        >
+        <input type="radio" id="q8d" name="q8" value="T" /><label for="q8d"
+          >Stick to facts and logic</label
+        >
+      </div>
+
+      <div class="question" id="question9">
+        <h2>Q9: Which environment helps you thrive?</h2>
+        <input type="radio" id="q9a" name="q9" value="J" /><label for="q9a"
+          >A structured space with clear expectations</label
+        >
+        <input type="radio" id="q9b" name="q9" value="P" /><label for="q9b"
+          >A flexible space with room to explore</label
+        >
+        <input type="radio" id="q9c" name="q9" value="S" /><label for="q9c"
+          >A familiar space with practical tools</label
+        >
+        <input type="radio" id="q9d" name="q9" value="N" /><label for="q9d"
+          >An inspiring space full of possibilities</label
+        >
+      </div>
+
+      <div class="question" id="question10">
+        <h2>Q10: When making decisions, you rely on:</h2>
+        <input type="radio" id="q10a" name="q10" value="T" /><label for="q10a"
+          >Concrete facts and proven data</label
+        >
+        <input type="radio" id="q10b" name="q10" value="F" /><label for="q10b"
+          >Personal values and emotional insight</label
+        >
+        <input type="radio" id="q10c" name="q10" value="J" /><label for="q10c"
+          >What aligns with your long-term goals</label
+        >
+        <input type="radio" id="q10d" name="q10" value="P" /><label for="q10d"
+          >What feels right in the moment</label
+        >
+      </div>
+
+      <div class="question" id="question11">
+        <h2>Q11: How do you approach new ideas?</h2>
+        <input type="radio" id="q11a" name="q11" value="N" /><label for="q11a"
+          >Explore them with curiosity and imagination</label
+        >
+        <input type="radio" id="q11b" name="q11" value="S" /><label for="q11b"
+          >Compare them to what’s already known</label
+        >
+        <input type="radio" id="q11c" name="q11" value="T" /><label for="q11c"
+          >Evaluate their logic and feasibility</label
+        >
+        <input type="radio" id="q11d" name="q11" value="F" /><label for="q11d"
+          >Consider how they impact people emotionally</label
+        >
+      </div>
+
+      <div class="question" id="question12">
+        <h2>Q12: What motivates you most in your work?</h2>
+        <input type="radio" id="q12a" name="q12" value="J" /><label for="q12a"
+          >Achieving clear goals and milestones</label
+        >
+        <input type="radio" id="q12b" name="q12" value="P" /><label for="q12b"
+          >Having flexibility and freedom</label
+        >
+        <input type="radio" id="q12c" name="q12" value="E" /><label for="q12c"
+          >Collaborating with others</label
+        >
+        <input type="radio" id="q12d" name="q12" value="I" /><label for="q12d"
+          >Working independently and quietly</label
+        >
+      </div>
+
+      <div class="question" id="question13">
+        <h2>Q13: How do you handle conflict?</h2>
+        <input type="radio" id="q13a" name="q13" value="T" /><label for="q13a"
+          >Address it directly with logic and clarity</label
+        >
+        <input type="radio" id="q13b" name="q13" value="F" /><label for="q13b"
+          >Seek harmony and avoid hurting feelings</label
+        >
+        <input type="radio" id="q13c" name="q13" value="J" /><label for="q13c"
+          >Try to resolve it quickly and decisively</label
+        >
+        <input type="radio" id="q13d" name="q13" value="P" /><label for="q13d"
+          >Let it play out and adapt as needed</label
+        >
+      </div>
+
+      <div class="question" id="question14">
+        <h2>Q14: Which best describes your thinking style?</h2>
+        <input type="radio" id="q14a" name="q14" value="S" /><label for="q14a"
+          >Practical and grounded in reality</label
+        >
+        <input type="radio" id="q14b" name="q14" value="N" /><label for="q14b"
+          >Abstract and future-focused</label
+        >
+        <input type="radio" id="q14c" name="q14" value="T" /><label for="q14c"
+          >Analytical and structured</label
+        >
+        <input type="radio" id="q14d" name="q14" value="F" /><label for="q14d"
+          >Empathetic and values-driven</label
+        >
+      </div>
+
+      <div class="question" id="question15">
+        <h2>Q15: What kind of weekend sounds best to you?</h2>
+        <input type="radio" id="q15a" name="q15" value="E" /><label for="q15a"
+          >A packed schedule with friends and events</label
+        >
+        <input type="radio" id="q15b" name="q15" value="I" /><label for="q15b"
+          >Quiet time alone to recharge</label
+        >
+        <input type="radio" id="q15c" name="q15" value="P" /><label for="q15c"
+          >Spontaneous adventures with no plans</label
+        >
+        <input type="radio" id="q15d" name="q15" value="J" /><label for="q15d"
+          >A well-planned itinerary with goals</label
+        >
+      </div>
+
+    
+    </div>
+
+
+    <button id="submitBtn">See Result</button>
+
+    <div class="fixed-bar">
+      <div class="bar-left">Test your MBTI</div>
+      <div class="bar-right">
+        <span class="icon"
+          ><i
+            class="fas fa-home"
+            onclick="window.location.href='../Games/all game layout/game.html';"
+          ></i
+        ></span>
+        <span class="icon" id="settingsBtn"><i class="fas fa-cog"></i></span>
+      </div>
+    </div>
+
+
+    <div class="modal" id="settingsModal">
+      <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Settings</h2>
+
+  
+        <div class="dark-mode-toggle">
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle" />
+            <span class="slider round"></span>
+          </label>
+          <span class="dark-mode-text">Dark Mode</span>
+        </div>
+        <div class="question-grid">
+          <button class="q-btn" data-q="1">1</button>
+          <button class="q-btn" data-q="2">2</button>
+          <button class="q-btn" data-q="3">3</button>
+          <button class="q-btn" data-q="4">4</button>
+          <button class="q-btn" data-q="5">5</button>
+          <button class="q-btn" data-q="6">6</button>
+          <button class="q-btn" data-q="7">7</button>
+          <button class="q-btn" data-q="8">8</button>
+          <button class="q-btn" data-q="9">9</button>
+          <button class="q-btn" data-q="10">10</button>
+          <button class="q-btn" data-q="11">11</button>
+          <button class="q-btn" data-q="12">12</button>
+          <button class="q-btn" data-q="13">13</button>
+          <button class="q-btn" data-q="14">14</button>
+          <button class="q-btn" data-q="15">15</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

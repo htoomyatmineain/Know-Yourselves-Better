@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gameplays and Quizzes</title>
+    <link rel="stylesheet" href="game.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <ul class="navbar-links">
+        <li>
+          <a href="../../SectionCollect/SectionsCollect.html#container-1"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a href="../../SectionCollect/SectionsCollect.html#container-2"
+            >What is MBTI?</a
+          >
+        </li>
+        <li>
+          <a href="../../SectionCollect/SectionsCollect.html#section-3"
+            >Personality Types</a
+          >
+        </li>
+        <li>
+          <a href="../../SectionCollect/SectionsCollect.html#container-4"
+            >Games</a
+          >
+        </li>
+        <li>
+          <a href="../../SectionCollect/SectionsCollect.html#container-5"
+            >About Us</a
+          >
+        </li>
+        <li>
+          <a href="../../SectionCollect/SectionsCollect.html#container-6"
+            >Contact Us</a
+          >
+        </li>
+      </ul>
+      <div class="navbar-actions">
+        <button
+          class="navbar-login-btn"
+          onclick="window.open('../../../simple-auth-demo/simple-auth-demo/login.html','_blank')"
+        >
+          Login
+        </button>
+        <button
+          class="navbar-register-btn"
+          onclick="window.open('../../../simple-auth-demo/simple-auth-demo/register.html', '_blank')"
+        >
+          Sign Up
+        </button>
+      </div>
+    </nav>
+
+    <div class="game-container">
+      <div class="gamecard-list">
+        <div class="gamecard" id="card1">
+          <div class="content">
+            <h3>Act like Your MBTI</h3>
+            <p>
+              Act as your MBTI type and see how well you truly match it! Make
+              choices and respond to scenarios.
+            </p>
+            <button class="hvr"
+              onclick="window.location.href='../Act like your MBTI/scenario.html';"
+            >
+              Play
+            </button>
+
+            <p id="idk">Don't Know Your MBTI Type? Test Here!</p>
+            <button class="hvr" onclick="window.location.href='../../MainTest copy/index.html';">
+              Test
+            </button>
+          </div>
+          <img src="../../../assets/images/act.png" alt="act img" />
+        </div>
+
+        <div class="gamecard" id="card2">
+          <div class="content">
+            <h3>Guess Celebrities' MBTI</h3>
+            <p>
+              In this game, you'll be given a set of clues and statements about
+              a celebrity's personality, habits, and traits. Your task is to
+              match these hints with the correct MBTI type.
+            </p>
+            <button class="hvr"
+              onclick="window.location.href='../Celebrities/Celebrities.html'"
+            >
+              Play
+            </button>
+          </div>
+          <img src="../../../assets/images/guess1.png" alt="guess img" />
+        </div>
+
+        <div class="gamecard" id="card3">
+          <div class="content">
+            <h3>Guess the MBTI from the Scenarios!</h3>
+            <p>
+              You will be guessing the MBTI types from the given scenarios in
+              this game. Ready to challenge yourself how well do you know about
+              Personalities?
+            </p>
+            <button class="hvr"
+              onclick="window.location.href='../Scenarios/Scenarios.html';"
+            >
+              Play
+            </button>
+          </div>
+          <img src="../../../assets/images/guess2.png" alt="guess img" />
+        </div>
+
+        <div class="gamecard" id="card4">
+          <div class="content">
+            <h3>Compatibility Check!</h3>
+            <p>
+              It is not like a game but you can check what MBTI types match with
+              you.It highlights potential strengths and challenges in
+              communication, understanding, and cooperation. It's a guide, not a
+              strict rule.
+            </p>
+            <button class="hvr" onclick="window.location.href='../compatibility/ppp.html';">
+              Play
+            </button>
+          </div>
+          <img src="../../../assets/images/compatibility.png" alt="guess img" />
+        </div>
+
+        <script>
+          // Stop the browser from auto-scrolling to #id
+          if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+          }
+
+          window.addEventListener("DOMContentLoaded", () => {
+            const hash = window.location.hash; // e.g. #card3
+            if (!hash) return;
+
+            const el = document.querySelector(hash);
+            if (!el) return;
+
+            // Reset scroll so browser's default "jump" is canceled
+            window.scrollTo(0, 0);
+
+            // Calculate position to align card inside viewport
+            const rect = el.getBoundingClientRect();
+            const absoluteTop = rect.top + window.scrollY;
+
+            // Adjust this ratio: 0 = top, 0.5 = center, 1 = bottom
+            const alignRatio = 0.75;
+
+            const targetScroll =
+              absoluteTop -
+              window.innerHeight * alignRatio +
+              rect.height * alignRatio;
+
+            // Smooth scroll into place
+            requestAnimationFrame(() => {
+              window.scrollTo({
+                top: targetScroll,
+                behavior: "smooth",
+              });
+            });
+          });
+        </script>
+      </div>
+    </div>
+  </body>
+</html>

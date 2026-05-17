@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard: Know Yourself Better!</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f7f8fb;
+        color: #111827;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      body.dark {
+        background: #0f172a;
+        color: #f9fafb;
+      }
+
+      header {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        background: #fff;
+        border-bottom: 1px solid #ddd;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1002;
+        transition: background 0.3s;
+      }
+
+      body.dark header {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      .left-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #8800ff;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      .username {
+        font-weight: 600;
+      }
+
+      .toggle-btn {
+        background: #8800ff;
+        border: none;
+        color: #fff;
+        font-size: 20px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        z-index: 1003;
+        position: relative;
+      }
+
+      nav {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        width: 240px;
+        height: calc(100% - 60px);
+        background: #fff;
+        border-left: 1px solid #ddd;
+        padding: 16px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 1001;
+        overflow-y: auto;
+      }
+
+      body.dark nav {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      nav.active {
+        transform: translateX(0);
+      }
+
+      .nav-item {
+        padding: 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-bottom: 8px;
+        transition: background 0.2s;
+      }
+
+      .nav-item:hover {
+        background: #e5e7eb;
+      }
+
+      .nav-item.active {
+        background: #8800ff;
+        color: #fff;
+      }
+
+      body.dark .nav-item:hover {
+        background: #334155;
+      }
+
+      main {
+        position: absolute;
+        top: 60px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        overflow: hidden;
+      }
+
+      footer {
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        background: #0f172a;
+        color: #fff;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+      }
+
+      .settings-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+
+      body.dark .settings-item {
+        border-color: #334155;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .switch input {
+        display: none;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #ccc;
+        border-radius: 24px;
+        transition: 0.3s;
+      }
+
+      .slider:before {
+        content: "";
+        position: absolute;
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+
+      input:checked + .slider {
+        background: #8800ff;
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      #testIframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="left-header">
+        <div class="avatar" id="avatar">G</div>
+        <div class="username" id="username">Guest</div>
+      </div>
+      <button class="toggle-btn" id="toggleBtn" aria-label="Open menu">
+        ☰
+      </button>
+    </header>
+
+    <nav id="sidebar" aria-hidden="true">
+      <div class="nav-item active" data-page="test">Take a Test</div>
+      <div class="nav-item" data-page="history">View Results Achieve</div>
+      <div class="nav-item" data-page="settings">Settings</div>
+      <div class="nav-item" id="logoutBtn">Log Out</div>
+    </nav>
+
+    <main id="mainContent">
+      <div
+        style="
+          width: 100vw;
+          height: calc(100vh - 60px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <h2
+          style="
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            color: #a259ff;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #0002;
+          "
+        >
+          Welcome!
+        </h2>
+        <p
+          class="dashboard-desc"
+          style="
+            font-size: 1.15em;
+            color: #a9a2b3;
+            text-align: center;
+            max-width: 420px;
+            line-height: 1.6;
+          "
+        >
+          Select an option from the sidebar to get started with your MBTI
+          journey. You can take a new test, view your test history, or adjust
+          your settings.
+        </p>
+      </div>
+    </main>
+
+    <footer>Know Yourself Better!</footer>
+
+    <script>
+      const toggleBtn = document.getElementById("toggleBtn");
+      const sidebar = document.getElementById("sidebar");
+      const navItems = document.querySelectorAll(".nav-item[data-page]");
+      const mainContent = document.getElementById("mainContent");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const usernameEl = document.getElementById("username");
+      const avatarEl = document.getElementById("avatar");
+      const footer = document.querySelector("footer");
+
+    
+      function renderUser() {
+        const username = localStorage.getItem("currentUser") || "Guest";
+        usernameEl.textContent = username;
+        avatarEl.textContent = username.charAt(0).toUpperCase();
+      }
+      renderUser();
+
+  
+      toggleBtn.addEventListener("click", () =>
+        sidebar.classList.toggle("active")
+      );
+
+  
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          navItems.forEach((i) => i.classList.remove("active"));
+          item.classList.add("active");
+          renderPage(item.getAttribute("data-page"));
+          sidebar.classList.remove("active");
+        });
+      });
+
+      function renderPage(page) {
+        if (page === "test") {
+    
+          footer.style.display = "none";
+          mainContent.innerHTML = `
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(100vh - 100px);padding-top:40px;">
+              <img src="../../assets/images/test-title.png" alt="MBTI Girl" style="max-width:260px;width:100%;height:auto;margin-bottom:32px;box-shadow:0 4px 24px #0002;border-radius:18px;">
+              <h2 style="margin-bottom:16px;color:#8800ff;">Ready to test? Let's get started!</h2>
+              <button id="startQuizBtn" style="padding:16px 38px;font-size:1.2em;border-radius:12px;background:#8800ff;color:#fff;border:none;box-shadow:0 2px 8px #0001;cursor:pointer;font-weight:600;transition:background 0.2s;">Start the MBTI Quiz</button>
+            </div>
+          `;
+          mainContent.style.overflow = "auto";
+    
+          setTimeout(() => {
+            const btn = document.getElementById("startQuizBtn");
+            if (btn)
+              btn.onclick = () => {
+                mainContent.innerHTML = `<iframe src="../../GuestMode/MainTest/index.html" id="testIframe"></iframe>`;
+                mainContent.style.overflow = "hidden";
+                footer.style.display = "none";
+              };
+          }, 0);
+        } else {
+
+          footer.style.display = "block";
+          mainContent.style.overflow = "visible";
+
+          if (page === "history") {
+    
+            let history = JSON.parse(
+              localStorage.getItem("mbtiHistory") || "[]"
+            );
+            if (history.length === 0) {
+              mainContent.innerHTML = `<div style="width:100%;display:flex;justify-content:center;align-items:center;"><h2 style="margin-bottom:28px;text-align:center;">Test History</h2></div><div style="width:100%;display:flex;justify-content:center;"><p>No test history found.</p></div>`;
+              return;
+            }
+          
+            const mbtiInfo = {
+              INTJ: {
+                name: "Architect",
+                desc: "Imaginative and strategic thinkers, with a plan for everything.",
+                img: "../../GuestMode/MainTest/images1/INTJ.png",
+              },
+              INTP: {
+                name: "Logician",
+                desc: "Innovative inventors with an unquenchable thirst for knowledge.",
+                img: "../../GuestMode/MainTest/images1/INTP.png",
+              },
+              ENTJ: {
+                name: "Commander",
+                desc: "Bold, imaginative and strong-willed leaders, always finding a way or making one.",
+                img: "../../GuestMode/MainTest/images1/ENTJ.png",
+              },
+              ENTP: {
+                name: "Debater",
+                desc: "Smart and curious thinkers who cannot resist an intellectual challenge.",
+                img: "../../GuestMode/MainTest/images1/ENTP.png",
+              },
+              INFJ: {
+                name: "Advocate",
+                desc: "Quiet and mystical, yet very inspiring and tireless idealists.",
+                img: "../../GuestMode/MainTest/images1/INFJ.png",
+              },
+              INFP: {
+                name: "Mediator",
+                desc: "Poetic, kind and altruistic people, always eager to help a good cause.",
+                img: "../../GuestMode/MainTest/images1/INFP.png",
+              },
+              ENFJ: {
+                name: "Protagonist",
+                desc: "Charismatic and inspiring leaders, able to mesmerize their listeners.",
+                img: "../../GuestMode/MainTest/images1/ENFJ.png",
+              },
+              ENFP: {
+                name: "Campaigner",
+                desc: "Enthusiastic, creative and sociable free spirits, who can always find a reason to smile.",
+                img: "../../GuestMode/MainTest/images1/ENFP.png",
+              },
+              ISTJ: {
+                name: "Logistician",
+                desc: "Practical and fact-minded individuals, whose reliability cannot be doubted.",
+                img: "../../GuestMode/MainTest/images1/ISTJ.png",
+              },
+              ISFJ: {
+                name: "Defender",
+                desc: "Very dedicated and warm protectors, always ready to defend their loved ones.",
+                img: "../../GuestMode/MainTest/images1/ISFJ.png",
+              },
+              ESTJ: {
+                name: "Executive",
+                desc: "Excellent administrators, unsurpassed at managing things or people.",
+                img: "../../GuestMode/MainTest/images1/ESTJ.png",
+              },
+              ESFJ: {
+                name: "Consul",
+                desc: "Extraordinarily caring, social and popular people, always eager to help.",
+                img: "../../GuestMode/MainTest/images1/ESFJ.png",
+              },
+              ISTP: {
+                name: "Virtuoso",
+                desc: "Bold and practical experimenters, masters of all kinds of tools.",
+                img: "../../GuestMode/MainTest/images1/ISTP.png",
+              },
+              ISFP: {
+                name: "Adventurer",
+                desc: "Flexible and charming artists, always ready to explore and experience something new.",
+                img: "../../GuestMode/MainTest/images1/ISFP.png",
+              },
+              ESTP: {
+                name: "Entrepreneur",
+                desc: "Smart, energetic and very perceptive people, who truly enjoy living on the edge.",
+                img: "../../GuestMode/MainTest/images1/ESTP.png",
+              },
+              ESFP: {
+                name: "Entertainer",
+                desc: "Spontaneous, energetic and enthusiastic people, life is never boring around them.",
+                img: "../../GuestMode/MainTest/images1/ESFP.png",
+              },
+            };
+            let html = `<div style="width:100%;display:flex;justify-content:center;align-items:center;"><h2 style="margin-bottom:28px;text-align:center;">Test History</h2></div><div style="display:flex;flex-direction:row;flex-wrap:wrap;gap:32px;justify-content:flex-start;align-items:stretch;margin-bottom:32px;  padding: 30px;">`;
+            history
+              .slice()
+              .reverse()
+              .forEach((entry) => {
+                const info = mbtiInfo[entry.type] || {
+                  name: entry.type,
+                  desc: "",
+                  img: "",
+                };
+                html += `<div style="flex:0 1 340px;background:#fff;border-radius:18px;box-shadow:0 4px 16px #0001;padding:32px 24px;display:flex;flex-direction:row;align-items:center;gap:22px;margin-bottom:0;">
+              <img src="${info.img}" alt="${
+                  entry.type
+                }" style="width:90px;height:90px;border-radius:12px;object-fit:contain;box-shadow:0 2px 8px #0001;">
+              <div style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;">
+                <h3 style="margin-bottom:4px;color:#888;">${
+                  info.name
+                } <span style="font-size:0.9em;color:#888;">(${
+                  entry.type
+                })</span></h3>
+                <div style="font-size:0.95em;color:#444;margin-bottom:8px;text-align:left;max-width:180px;word-break:break-word;">${
+                  info.desc
+                }</div>
+                <div style="font-size:0.9em;color:#8800ff;">${new Date(
+                  entry.date
+                ).toLocaleString("en-US", {
+                  timeZone: "Asia/Yangon",
+                })} <span style="font-size:0.85em;color:#888;">(Myanmar Time)</span></div>
+              </div>
+            </div>`;
+              });
+            html += "</div>";
+            mainContent.innerHTML = html;
+          } else if (page === "settings") {
+            mainContent.innerHTML = `
+      <div style='width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;margin-top:40px;'>
+  <h2 style='margin-bottom:28px;text-align:center;color:#8800ff;'>Settings</h2>
+        <div class="settings-item" style='width:340px;margin-bottom:22px;padding:18px 20px;box-shadow:0 2px 8px #0001;'>
+          <span style='font-size:1.08em;color:#8800ff;'>Language</span>
+          <select id="languageSelect" style='font-size:1em;padding:6px 12px;border-radius:6px;border:1px solid #ccc;'>
+            <option value="en">English</option>
+            <option value="jp">Japanese</option>
+            <option value="my">Myanmar</option>
+          </select>
+        </div>
+        <div class="settings-item" style='width:340px;margin-bottom:22px;padding:18px 20px;box-shadow:0 2px 8px #0001;'>
+          <span style='font-size:1.08em;color:#8800ff;'>Dark Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="darkToggle" ${
+              document.body.classList.contains("dark") ? "checked" : ""
+            }>
+            <span class="slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>`;
+            document
+              .getElementById("darkToggle")
+              .addEventListener("change", () => {
+                document.body.classList.toggle("dark");
+                localStorage.setItem(
+                  "darkMode",
+                  document.body.classList.contains("dark")
+                );
+              });
+          }
+        }
+      }
+
+      // Logout
+      logoutBtn.addEventListener("click", () => {
+        const confirmed = confirm(
+          "Are you sure you want to log out of your account?"
+        );
+        if (confirmed) {
+          localStorage.removeItem("currentUser");
+          
+          window.location.href =
+            "../../GuestMode/SectionCollect/SectionsCollect.html";
+        }
+      });
+
+     
+      if (localStorage.getItem("darkMode") === "true")
+        document.body.classList.add("dark");
+    </script>
+  </body>
+</html>

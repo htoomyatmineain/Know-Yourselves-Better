@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MBTI Compatibility Checker</title>
+
+  
+  <link rel="stylesheet" href="style3.css">
+ 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+
+
+    .select-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 18px;
+      align-items: center;
+    }
+
+    #checkBtn {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    #footerBar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: #111827;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 16px;
+      gap: 10px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, .25);
+      z-index: 1000;
+    }
+
+    #footerBar .icon-btn {
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      font-size: 20px;
+      height: 40px;
+      width: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #footerBar .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+    }
+
+    
+    #footerBar .left-space {
+      margin-right: auto;
+    }
+
+   
+    #settingsPanel {
+      position: fixed;
+      right: -360px;
+      bottom: 56px;
+      width: 340px;
+      max-width: calc(100% - 24px);
+      background: #fff;
+      color: #111827;
+      border-radius: 12px 12px 6px 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+      padding: 14px;
+      transition: right .26s cubic-bezier(.2, .9, .2, 1), opacity .2s;
+      z-index: 1100;
+      opacity: 0;
+    }
+
+    #settingsPanel.open {
+      right: 18px;
+      opacity: 1;
+    }
+
+  
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .settings-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .settings-close {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: inherit;
+    }
+
+    
+    .mode-switch {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px;
+      border-radius: 8px;
+    }
+
+    .mode-switch .label {
+      font-weight: 600;
+    }
+
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .switch .track {
+      position: absolute;
+      inset: 0;
+      background: #d1d5db;
+      border-radius: 999px;
+      transition: background .18s;
+    }
+
+    .switch .thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .16);
+      transition: transform .18s;
+    }
+
+    .switch input:checked+.track {
+      background: #2563eb;
+    }
+
+    .switch input:checked+.track .thumb {
+      transform: translateX(24px);
+    }
+
+    span.dark-mode-text {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    /* dark mode body class */
+    body.dark-mode {
+      background: #0b1220;
+      color: #e6eef8;
+    }
+
+    body.dark-mode #result {
+      background: #0f1724;
+      color: #e6eef8;
+    }
+
+    body.dark-mode #settingsPanel {
+      background: #0b1220;
+      color: #e6eef8;
+    }
+
+   
+    @media (max-width:420px) {
+      #settingsPanel {
+        width: calc(100% - 24px);
+        right: -400px;
+      }
+
+      #settingsPanel.open {
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>MBTI Compatibility Checker</h1>
+
+  <div class="select-container">
+    <select id="type1Select"></select>
+    <select id="type2Select"></select>
+    <button id="checkBtn">Check Compatibility</button>
+  </div>
+
+  <div id="result" style=" font-size: 20px;   padding: 25px 35px; border-radius: 30px;
+  font-weight: 500; width: 90%; max-width: 500px;  text-align: center;">Select two types and click "Check
+    Compatibility".</div>
+
+
+  
+  <div class="fixed-bar">
+
+    <div class="bar-right">
+      <button class="icon" id="homeBtn" title="Home"><i class="fas fa-home"
+          onclick="window.location.href=' ../all game layout/game.html#card4';"></i></button>
+      <button class="icon" id="settingsBtn" title="Settings"><i class="fas fa-cog"></i></button>
+    </div>
+  </div>
+
+  
+  <div id="settingsBox" class="settings-box" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="settings-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0 0 0 6px;">Settings</h3>
+      <button id="closeSettings" class="settings-close" aria-label="Close settings">✖</button>
+    </div>
+
+  
+    <div style="display:flex; align-items:center; gap: 12px; margin-bottom: 18px; margin-top:12px; padding-left:6px;">
+      <label class="switch" title="Toggle dark mode">
+        <input id="darkModeToggle" type="checkbox" />
+        <span class="slider round"></span>
+      </label>
+      <span class="dark-mode-text">Dark Mode</span>
+    </div>
+
+  
+    <script src="script.js"></script>
+</body>
+
+</html>

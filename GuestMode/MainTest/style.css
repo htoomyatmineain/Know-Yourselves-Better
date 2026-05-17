@@ -1,0 +1,390 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+  margin: 0;
+  padding: 60px;
+  color: #333;
+}
+
+#title-page {
+  width: 100%;
+  height: 320px;
+  margin: 0 auto;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: row;
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  border-radius: 10px;
+  position: relative;
+}
+
+.title-content {
+  display: flex;
+  flex-direction: column;
+  font-size: 30px;
+  font-weight: 1000;
+  color: white;
+  margin-left: 500px;
+  margin-top: 30px;
+  row-gap: 10px;
+  text-shadow: -2px -2px 0 black, 2px -2px 0 black, -2px 2px 0 black,
+    2px 2px 0 black;
+}
+
+#title-page img {
+  width: 300px;
+  height: 400px;
+  position: absolute;
+  left: 200px;
+  top: -80px;
+}
+
+/* Question box with zoom on hover */
+.question {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.result-right {
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f7f9fc;
+  padding: 20px;
+}
+
+.result-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+.question:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+label {
+  display: block;
+  background: #ecf0f1;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  transform: scale(1);
+}
+
+input[type="radio"]:checked + label {
+  color: white;
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  border-color: #093b5c;
+}
+
+label:hover {
+  background: #c2e6ff;
+  border-color: #022d6a;
+}
+
+
+button {
+  display: block;
+  margin: 0px auto;
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: scale(1);
+}
+
+button:hover {
+  transform: scale(0.97);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+#result {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  color: black;
+  margin-top: 40px;
+  text-align: center;
+}
+
+body.dark #result {
+  background: #222;
+  color: #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.dark h1 {
+  color: white;
+}
+
+.fixed-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 16px;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+.bar-left {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.bar-right .icon {
+  margin-left: 15px;
+  cursor: pointer;
+  font-size: 20px;
+  color: white;
+  transition: transform 0.2s ease-in-out;
+}
+
+.bar-right .icon:hover {
+  transform: scale(1.2);
+}
+
+/* Modal Background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 350px;
+  max-width: 90%;
+  text-align: center;
+  position: relative;
+}
+
+/* Close Button */
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Dark Mode Toggle */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 35px;
+  height: 5px;
+
+}
+
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 5px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+/* Dark mode ON */
+input:checked + .slider {
+  background-color: #898989;
+}
+
+input:checked + .slider:before {
+  transform: translateX(36px);
+}
+
+/* Question Grid */
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.q-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+
+  border-radius: 6px;
+  margin: 2px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #ecf0f1;
+  border: 1px solid #bbb;
+  transition: 0.2s;
+  color: black;
+}
+
+.q-btn:hover {
+  background: #d5d9dc;
+  color: black;
+}
+
+.q-btn.active {
+  background: #4a90e2;
+  color: #fff;
+}
+
+body.dark .q-btn {
+  background: #444;
+  color: #fff;
+  border-color: #666;
+}
+
+body.dark .q-btn:hover {
+  background: #666;
+}
+
+body.dark .q-btn.active {
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: #fff;
+}
+
+
+body.dark {
+  background: #111;
+  color: #eee;
+}
+
+body.dark .question {
+  background: #222;
+  color: #eee;
+}
+
+body.dark label {
+  background: #444;
+  color: #eee;
+}
+
+body.dark input[type="radio"]:checked + label {
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: #fff;
+  border-color: #093b5c;
+  color: rgb(255, 255, 255);
+}
+
+body.dark label:hover {
+  background: #666;
+  border-color: #8eaeff;
+}
+
+body.dark button {
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: #fff;
+}
+
+body.dark .fixed-bar {
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: #eee;
+}
+
+body.dark .modal-content {
+  background: #222;
+  color: #eee;
+}
+
+body.dark .q-btn {
+  background: #444;
+  color: #fff;
+}
+
+body.dark .q-btn:hover {
+  background: #666;
+  color: #fff;
+}
+
+.q-btn.active {
+  background: linear-gradient(135deg, #165bb9, #22e7ce);
+  color: #fff;
+}
+
+.dark-mode-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.dark-mode-toggle {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+}
+
+.dark-mode-text {
+  position: relative;
+  top: -7px;
+
+}

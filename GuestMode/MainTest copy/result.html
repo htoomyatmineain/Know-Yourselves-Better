@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MBTI Result</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      margin-top: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background: #f4f4f4;
+  
+    }
+
+    
+body.dark #result {
+  background: #222;   
+  color: #eee;        
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5); 
+}
+
+
+
+.fixed-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #8e44ad, #3498db);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 16px;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+  z-index: 1000;
+   padding: 10px 20px;   
+    box-sizing: border-box;
+  }
+
+  .bar-left {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .bar-right .icon {
+    margin-left: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    color: white; 
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .bar-right .icon:hover {
+    transform: scale(1.2); 
+  }
+
+/* Modal Background */
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.fa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  font-size: 16px;
+  background: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+
+.result-wrapper {
+  display: flex;
+  justify-content: space-between;
+  border: 3.5px solid rgb(41, 128, 185);
+  align-items: center;
+  background: #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  max-width: 900px;
+  width: 100%;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+}
+
+body.dark .result-wrapper {
+  display: flex;
+  justify-content: space-between;
+  border: 3.5px solid rgb(41, 128, 185);
+  align-items: center;
+  background: #232323;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  max-width: 900px;
+  width: 100%;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+}
+
+
+.result-wrapper:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.result-left {
+  flex: 1;
+  padding: 50px;
+  text-align: left;
+}
+
+.result-left h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.result-left h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 5px 0 20px;
+  color: #34495e;
+}
+
+.result-left p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #34495e;
+}
+
+body.dark .result-left h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+body.dark .result-left h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 5px 0 20px;
+  color: #ffffff;
+}
+
+body.dark .result-left p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+/* Right image */
+.result-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f7f9fc;
+  padding: 20px;
+}
+
+.result-right img {
+  max-width: 60%;
+  height: auto;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+}
+
+.result-right img:hover {
+  transform: scale(1.08);
+}
+
+/* Button */
+button {
+  margin-top: 30px;
+  padding: 14px 35px;
+  font-size: 16px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #8e44ad, #3498db);
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* ===== Responsive ===== */
+@media(max-width: 1000px) {
+  .result-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  .result-left {
+    padding: 30px;
+  }
+  .result-left h1 {
+    font-size: 28px;
+  }
+  .result-left h2 {
+    font-size: 22px;
+  }
+  .result-left p {
+    font-size: 16px;
+  }
+  .category-title {
+    font-size: 32px;
+    align-self: center; 
+    margin-bottom: 20px;
+  }
+  .result-right {
+    padding: 20px 0;
+  }
+}
+
+
+
+.fa-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* Modal Box */
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 350px;
+  max-width: 90%;
+  text-align: center;
+  position: relative;
+}
+
+/* Close Button */
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 24px;
+  cursor: pointer;
+}
+/* Dark Mode Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;  
+  height: 34px; 
+}
+
+/* Hide default checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; 
+  transition: 0.4s;
+  border-radius: 34px;  
+  width: 70px;
+}
+
+/* Slider knob */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;      
+  width: 26px;        
+  left: 4px;           
+  bottom: 4px;         
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;  /
+}
+
+input:checked + .slider {
+  background-color: #357ABD; 
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px); 
+}
+
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Dark mode ON */
+input:checked + .slider {
+  background-color: #898989;  
+}
+
+input:checked + .slider:before {
+  transform: translateX(36px); 
+}
+
+/* Question Grid */
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.q-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;       
+  height: 40px;      
+  border-radius: 6px;
+  margin: 2px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #ecf0f1;
+  border: 1px solid #bbb;
+  transition: 0.2s;
+  color: black;
+}
+
+.q-btn:hover {
+  background: #d5d9dc;
+  color: black;
+}
+
+.q-btn.active {
+  background: #4a90e2;
+  color: #fff;
+}
+
+/* Dark mode version */
+body.dark .q-btn {
+  background: #444;
+  color: #fff;
+  border-color: #666;
+}
+
+body.dark .q-btn:hover {
+  background: #666;
+}
+
+body.dark .q-btn.active {
+  background: #357ABD;
+}
+
+
+/* Dark Mode Styles */
+body.dark {
+  background: #111;
+  color: #eee;
+}
+
+body.dark .question {
+  background: #222;
+  color: #eee;
+}
+
+body.dark label {
+  background: #444;
+  color: #eee;
+}
+
+body.dark input[type="radio"]:checked + label {
+  background-color: #6cb1e3;
+  color: #fff;
+  border-color: #093b5c;
+  color: black;
+  box-shadow: 0 0 0 2px #68abd8 inset;
+}
+
+body.dark label:hover {
+  background: #555;
+  border-color: #aaa;
+}
+
+body.dark button {
+  background: linear-gradient(135deg, #8e44ad, #3498db);
+  color: #fff;
+}
+
+body.dark .fixed-bar {
+  background: linear-gradient(135deg, #8e44ad, #3498db);
+  color: #eee;
+}
+
+body.dark .modal-content {
+  background: #222;
+  color: #fff;
+}
+
+body.dark .result-right.flip-card{
+  background-color: #232323;
+  columns: white;
+}
+
+body.dark .flip-back{
+  background-color: #252525;
+  color: white;
+}
+
+body.dark .flip-front, .flip-back{
+  background-color: #252525;
+  color: white;
+}
+button#readmore{
+  margin-left: 15px;
+}
+
+body.dark .q-btn {
+  background: #444;
+  color: #fff;
+}
+
+body.dark .q-btn:hover {
+  background: #666;
+  color: #fff;
+}
+
+.q-btn.active {
+  background: #4a90e2;
+  color: #fff;
+}
+
+.dark-mode-toggle {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  gap: 12px;               
+}
+
+.dark-mode-toggle {
+  display: flex;
+  align-items: center; 
+  gap: 20px;           
+}
+
+.dark-mode-text {
+  position: relative;
+  top: 0px;  
+}
+
+
+
+    .category-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      align-self: center;
+      transition: all 0.3s ease;
+    }
+
+    .result-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      width: 100%;
+      border: 3.5px solid rgb(41, 128, 185);
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    }
+
+    .result-left {
+      flex: 1;
+      padding: 50px;
+      text-align: left;
+    }
+
+    .result-left h1 { font-size: 34px; font-weight: 700; margin-bottom: 10px; color: #2c3e50; }
+    .result-left h2 { font-size: 24px; font-weight: 600; margin: 5px 0 20px; color: #34495e; }
+    .result-left p { font-size: 18px; line-height: 1.6; color: #34495e; }
+
+    
+    .result-right.flip-card {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      padding: 20px;
+      perspective: 1000px;
+      min-height: 260px; 
+    }
+
+    .result-right.flip-card .flip-inner {
+      width: 100%;
+      max-width: 340px;
+  
+      min-height: 220px;
+      position: relative;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+       height: 330px;
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      padding: 18px;
+      box-sizing: border-box;
+      background: #fff;
+    }
+
+    .flip-front img {
+      max-width: 70%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin-top: 30px;
+   
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #fff;
+      color: #222;
+      overflow-y: auto;
+    }
+
+    .result-right.flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+      height: 330px;
+    }
+
+    body.dark #resultRightFrontTitle{
+      color: #252525;
+    }
+
+    #resultRightFrontTitle{
+    color: white;
+    }
+
+    button {
+      margin-top: 14px;
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #8e44ad, #3498db);
+      color: white;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+
+    @media(max-width:1000px) {
+      .result-wrapper { flex-direction: column; text-align: center; }
+      .result-left { padding: 30px; }
+    }
+
+    /* small helper for long descriptions */
+    .flip-back .desc { text-align: center; line-height: 1.5 ; max-height: 260px; overflow:hidden; padding-right:6px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Category Title -->
+  <div class="category-title" id="categoryTitle"></div>
+
+  <!-- Result Box -->
+  <div class="result-wrapper" id="resultBox">
+    <div class="result-left">
+      <h1 id="characterName"></h1>
+      <h2 id="mbtiType"></h2>
+      <p id="mbtiDescription"></p>
+
+      <button onclick="goBack()">Take Quiz Again</button>
+      <button id="readmore">Read more</button>
+    </div>
+
+
+    <div class="result-right flip-card" id="resultRightCard" aria-live="polite">
+      <div class="flip-inner">
+      
+        <div class="flip-front">
+          <img id="resultRightImage" src="" alt="MBTI image">
+          <div id="resultRightFrontTitle" style="font-weight:700; "></div>
+     
+        </div>
+
+      
+        <div class="flip-back">
+          <h3 id="resultRightTitle" style="margin-bottom:0; margin-top: 0"></h3>
+          <div id="resultRightDesc" class="desc" style="margin-top:8px;"></div>
+          <button id="resultRightBack">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="section-3" style="width:100%; max-width:1100px; margin-top:36px;">
+   
+
+  
+
+
+    </div>
+  </div>
+
+  <div class="fixed-bar">
+    <div class="bar-left">Test your MBTI</div>
+    <div class="bar-right">
+      <span class="icon"><i class="fas fa-home" onclick="window.location.href='../SectionCollect/SectionsCollect.html';"></i></span>
+      <span class="icon" id="settingsBtn"><i class="fas fa-cog"></i></span>
+    </div>
+  </div>
+
+  
+  <div class="modal" id="settingsModal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>Settings</h2>
+      <div class="dark-mode-toggle">
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider round"></span>
+        </label>
+        <span class="dark-mode-text">Dark Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    const data = {
+      analysts: [
+        { name: "Architect", code: "INTJ", description: "Imaginative and strategic thinkers, with a plan for everything.", image: "images1/INTJ.png" },
+        { name: "Logician", code: "INTP", description: "Innovative inventors with an unquenchable thirst for knowledge.", image: "images1/INTP.png" },
+        { name: "Commander", code: "ENTJ", description: "Bold, imaginative and strong-willed leaders, always finding a way or making one.", image: "images1/ENTJ.png" },
+        { name: "Debater", code: "ENTP", description: "Smart and curious thinkers who cannot resist an intellectual challenge.", image: "images1/ENTP.png" }
+      ],
+      diplomats: [
+        { name: "Advocate", code: "INFJ", description: "Quiet and mystical, yet very inspiring and tireless idealists.", image: "images1/INFJ.png" },
+        { name: "Mediator", code: "INFP", description: "Poetic, kind and altruistic people, always eager to help a good cause.", image: "images1/INFP.png" },
+        { name: "Protagonist", code: "ENFJ", description: "Charismatic and inspiring leaders, able to mesmerize their listeners.", image: "images1/ENFJ.png" },
+        { name: "Campaigner", code: "ENFP", description: "Enthusiastic, creative and sociable free spirits, who can always find a reason to smile.", image: "images1/ENFP.png" }
+      ],
+      sentinels: [
+        { name: "Logistician", code: "ISTJ", description: "Practical and fact-minded individuals, whose reliability cannot be doubted.", image: "images1/ISTJ.png" },
+        { name: "Defender", code: "ISFJ", description: "Very dedicated and warm protectors, always ready to defend their loved ones.", image: "images1/ISFJ.png" },
+        { name: "Executive", code: "ESTJ", description: "Excellent administrators, unsurpassed at managing things or people.", image: "images1/ESTJ.png" },
+        { name: "Consul", code: "ESFJ", description: "Extraordinarily caring, social and popular people, always eager to help.", image: "images1/ESFJ.png" }
+      ],
+      explorers: [
+        { name: "Virtuoso", code: "ISTP", description: "Bold and practical experimenters, masters of all kinds of tools.", image: "images1/ISTP.png" },
+        { name: "Adventurer", code: "ISFP", description: "Flexible and charming artists, always ready to explore and experience something new.", image: "images1/ISFP.png" },
+        { name: "Entrepreneur", code: "ESTP", description: "Smart, energetic and very perceptive people, who truly enjoy living on the edge.", image: "images1/ESTP.png" },
+        { name: "Entertainer", code: "ESFP", description: "Spontaneous, energetic and enthusiastic people, life is never boring around them.", image: "images1/ESFP.png" }
+      ]
+    };
+
+    const categories = {
+      analysts: { color: "#C742FF", label: "Analysts" },
+      diplomats: { color: "#29ce6f", label: "Diplomats" },
+      sentinels: { color: "#3ca7ed", label: "Sentinels" },
+      explorers: { color: "#f1c40f", label: "Explorers" }
+    };
+
+    const mbtiDescriptions = {
+      INTJ: "INTJs are strategic thinkers with a clear vision for the future. They enjoy planning, solving complex problems, and achieving goals with precision. Independent and confident, they approach challenges logically and creatively, always seeking improvement.",
+      INTP: "INTPs are curious thinkers who love exploring ideas and theories. They enjoy understanding how things work and often see patterns others miss. Independent and analytical, they approach challenges with creativity and logical problem-solving.",
+      ENTJ: "ENTJs are natural leaders who thrive on challenges. Organized and decisive, they enjoy planning, directing teams, and achieving ambitious goals. Confident and strategic, they focus on efficiency and inspire others with their vision and drive.",
+      ENTP: "ENTPs are energetic and inventive, always looking for new ideas and opportunities. They love debating, brainstorming, and exploring possibilities. Quick-witted and curious, they enjoy challenges that let them think creatively and push boundaries.",
+      INFJ: "INFJs are insightful and compassionate, often seeking to help others. They value meaningful connections and focus on personal growth. Creative and determined, they are guided by principles and intuition, striving to make a positive impact in the world.",
+      INFP: "INFPs are imaginative and idealistic, driven by values and empathy. They enjoy exploring ideas and understanding people. Gentle and flexible, they are creative problem-solvers who seek harmony and strive to make the world a better place.",
+      ENFJ: "ENFJs are charismatic leaders who value relationships and collaboration. They inspire and guide others with warmth and confidence. Focused on shared goals, they balance empathy with organization to make positive changes and support those around them.",
+      ENFP: "ENFPs are enthusiastic, creative, and social, always exploring possibilities. They enjoy connecting with people and inspiring others with ideas. Curious and energetic, they approach life with optimism, seeking adventure and meaningful experiences.",
+      ISTJ: "ISTJs are responsible, practical, and detail-oriented. They value traditions, order, and efficiency, and excel at organizing tasks and systems. Dependable and focused, they approach work and life with precision, ensuring things run smoothly and reliably.",
+      ISFJ: "ISFJs are caring, dependable, and detail-focused, often putting others' needs first. They value harmony and responsibility, creating stability for those around them. Thoughtful and practical, they approach life with loyalty, compassion, and steady support.",
+      ESTJ: "ESTJs are organized, practical leaders who enjoy structure and efficiency. They value rules, responsibility, and results, guiding teams with clarity and confidence. Dependable and driven, they focus on achieving goals while keeping systems and processes in order.",
+      ESFJ: "ESFJs are warm, social, and cooperative. They enjoy helping others and creating harmony in groups. Organized and attentive, they value traditions and relationships, ensuring everyone feels included and supported while achieving shared goals.",
+      ISTP: "ISTPs are adaptable, practical, and action-oriented. They enjoy hands-on activities and problem-solving in the moment. Curious and independent, they approach challenges with logic and creativity, often finding clever solutions in unexpected ways.",
+      ISFP: "ISFPs are gentle, creative, and free-spirited. They appreciate beauty and seek new experiences, often expressing themselves through art or action. Flexible and kind, they value personal freedom while being deeply considerate of others’ feelings.",
+      ESTP: "ESTPs are energetic, practical, and bold. They enjoy taking risks and exploring opportunities in the moment. Observant and flexible, they adapt quickly to change, acting decisively and encouraging others to engage with life actively and confidently.",
+      ESFP: "ESFPs are lively, social, and spontaneous, loving fun and new experiences. They thrive in dynamic environments, engaging others with warmth and energy. Observant and playful, they enjoy connecting with people and making life enjoyable for everyone around them."
+    };
+
+    
+    const type = localStorage.getItem("mbtiType");
+    let categoryKey = "";
+    let character;
+    for (let cat in data) {
+      character = data[cat].find(p => p.code === type);
+      if (character) { categoryKey = cat; break; }
+    }
+
+    
+    const charNameEl = document.getElementById('characterName');
+    const mbtiTypeEl = document.getElementById('mbtiType');
+    const mbtiDescEl = document.getElementById('mbtiDescription');
+    const resultRightImage = document.getElementById('resultRightImage');
+
+    if (character && categoryKey) {
+      charNameEl.innerText = character.name;
+      mbtiTypeEl.innerText = character.code;
+      mbtiDescEl.innerText = character.description;
+      if (character.image) {
+        resultRightImage.src = character.image;
+        resultRightImage.alt = character.code;
+      }
+      const catInfo = categories[categoryKey];
+      document.getElementById("categoryTitle").innerText = catInfo.label;
+      document.getElementById("categoryTitle").style.color = catInfo.color;
+      document.getElementById("resultBox").style.border = `3.5px solid ${catInfo.color}`;
+      document.getElementById('resultRightFrontTitle').innerText = `${character.code} — ${character.name}`;
+    } else {
+      charNameEl.innerText = "No result found!";
+      mbtiTypeEl.innerText = "";
+      mbtiDescEl.innerText = "Please retake the quiz.";
+      resultRightImage.src = "images/default.png";
+      document.getElementById("categoryTitle").innerText = "Unknown";
+      document.getElementById("resultBox").style.border = "3.5px solid #34495e";
+      document.getElementById('resultRightFrontTitle').innerText = `Details`;
+    }
+
+    function extractCode(title) {
+      if (!title) return '';
+      return title.split(/[\s—–-]+/)[0].toUpperCase();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const resultCard = document.getElementById('resultRightCard');
+      const flipInner = resultCard.querySelector('.flip-inner');
+      const frontImg = document.getElementById('resultRightImage');
+      const frontTitle = document.getElementById('resultRightFrontTitle');
+      const backTitle = document.getElementById('resultRightTitle');
+      const backDesc = document.getElementById('resultRightDesc');
+      const openBtn = document.getElementById('resultRightOpenBtn');
+      const backBtn = document.getElementById('resultRightBack');
+
+    function showRightCard({ code='', imgSrc='', imgAlt='', title='', description='' }) {
+  const resolvedDesc = mbtiDescriptions[code] || description || 'No description available.';
+  if (imgSrc) frontImg.src = imgSrc;
+  if (imgAlt) frontImg.alt = imgAlt;
+  frontTitle.textContent = title || code || 'Details';
+  backTitle.textContent = title ? `More about ${title}` : (code ? `More about ${code}` : 'Details');
+  backDesc.innerHTML = `<p>${resolvedDesc}</p>`;
+  resultCard.classList.add('flipped');
+  resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+      function hideRightCard() { resultCard.classList.remove('flipped'); }
+
+      
+      document.getElementById('readmore')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const typeText = (document.getElementById('mbtiType')?.innerText || '').trim();
+        const name = (document.getElementById('characterName')?.innerText || '').trim();
+        const leftDesc = (document.getElementById('mbtiDescription')?.innerText || '').trim();
+        const image = frontImg;
+        const code = extractCode(typeText || name);
+        const title = typeText || name || code;
+        const description = leftDesc || mbtiDescriptions[code] || '';
+        showRightCard({ code, imgSrc: image?.src || '', imgAlt: image?.alt || title, title, description });
+      });
+
+      
+      document.querySelectorAll('#section-3 .type-card').forEach(card => {
+        const readBtn = card.querySelector('.front .flip-btn');
+        readBtn?.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const imgEl = card.querySelector('.front img');
+          const metaTitleEl = card.querySelector('.meta h2');
+          const backContentEl = card.querySelector('.back .content p');
+          const code = extractCode(metaTitleEl?.innerText || imgEl?.alt || '');
+          const title = (metaTitleEl?.innerText || code).trim();
+          const imgSrc = imgEl?.src || '';
+          const imgAlt = imgEl?.alt || title;
+          const description = backContentEl ? backContentEl.innerText.trim() : (mbtiDescriptions[code] || '');
+          showRightCard({ code, imgSrc, imgAlt, title, description });
+        });
+      });
+
+      
+      openBtn?.addEventListener('click', (e) => { e.stopPropagation(); resultCard.classList.add('flipped'); });
+
+    
+      backBtn?.addEventListener('click', (e) => { e.stopPropagation(); hideRightCard(); });
+
+    
+      resultCard?.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        resultCard.classList.toggle('flipped');
+      });
+
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideRightCard(); });
+    });
+    const modal = document.getElementById("settingsModal");
+    const btn = document.getElementById("settingsBtn");
+    const closeBtn = document.getElementById("closeModal");
+    btn && (btn.onclick = () => { modal.style.display = "flex"; });
+    closeBtn && (closeBtn.onclick = () => { modal.style.display = "none"; });
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+
+    const toggle = document.getElementById("darkModeToggle");
+    if (localStorage.getItem("darkMode") === "true") { document.body.classList.add("dark"); toggle && (toggle.checked = true); }
+    toggle?.addEventListener("change", () => {
+      const enabled = toggle.checked;
+      document.body.classList.toggle("dark", enabled);
+      localStorage.setItem("darkMode", enabled);
+    });
+
+    function goBack() { localStorage.removeItem("mbtiType"); window.location.href = "index.html"; }
+  </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ 
+    <title>Celebrity MBTI Guessing Game</title>
+    <link rel="stylesheet" href="Celebrities.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Guess the Celebrity's MBTI</h1>
+        <p id="question-counter">Question 1 of 15</p>
+
+        <div id="quiz-scenarios">
+
+          <div class="celebrity-card active" data-celebrity="Taylor Swift" data-correct-answer="ESFJ">
+    <img src="ts1.jpg" alt="Taylor Swift">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>She is an imaginative, smart, hard-working, and empathetic singer who uses her creativity and dedication to connect with people all over the world through her music.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Ronaldo" data-correct-answer="ESFP">
+    <img src="dolay.jpg" alt="Ronaldo">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Cristiano Ronaldo
+            A driven, disciplined, and passionate athlete who inspires millions through his dedication and performance.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTJ')">INTJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Jisoo" data-correct-answer="ISTP">
+    <img src="jisoo.jpg" alt="Jisoo">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Jisoo
+            A graceful, talented, and warm-hearted artist who connects with fans through her charm and creativity.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFP')">ENFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Leonardo DiCaprio" data-correct-answer="ESFP">
+    <img src="leonardo.jpg" alt="Leonardo DiCaprio">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Leonardo DiCaprio
+            A passionate, talented, and thoughtful actor who uses his craft and voice to inspire and raise awareness around the world.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Lee Minho" data-correct-answer="ENTP">
+    <img src="LMH.jpg" alt="Lee Minho">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Lee Minho
+            A charming, hardworking, and versatile actor who connects deeply with fans through his performances and genuine personality.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTJ')">INTJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Angelina Jolie" data-correct-answer="INFJ">
+    <img src="angelina.jpg" alt="Angelina Jolie">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Angelina Jolie
+            A passionate, strong, and compassionate actress and humanitarian who uses her influence to inspire change and tell meaningful stories.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFP')">ENFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INFJ')">INFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Jackie Chan" data-correct-answer="ESTP">
+    <img src="jackiechan.jpg" alt="Jackie Chan">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Jackie Chan
+            A fearless, hardworking, and creative martial artist and actor who brings energy and humor to every role.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESTP')">ESTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Jungkook" data-correct-answer="ISFP">
+    <img src="jk.jpg" alt="Jungkook">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Jungkook
+            A talented, dedicated, and versatile performer who connects deeply with fans through his passion and creativity.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTJ')">INTJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Neymar" data-correct-answer="ESFP">
+    <img src="neymar.jpg" alt="Neymar">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Neymar
+            A skilled, energetic, and confident footballer who inspires fans with his talent and passion on the field.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Cardi B" data-correct-answer="ESFP">
+    <img src="cardib.jpg" alt="Cardi B">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Cardi B
+            A bold, confident, and authentic artist who uses her creativity and voice to connect with fans worldwide.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Kendall Jenner" data-correct-answer="ESTJ">
+    <img src="kendall.jpg" alt="Kendall Jenner">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Kendall Jenner
+            A poised, hardworking, and stylish model who captivates audiences with her grace and professionalism.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Donald Trump" data-correct-answer="ESTP">
+    <img src="trump.jpg" alt="Donald Trump">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Donald Trump
+            A bold, confident, and outspoken leader who uses his influence to shape public opinion and business.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESTP')">ESTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Princess Leonor" data-correct-answer="ISFJ">
+    <img src="leonor.jpg" alt="Princess Leonor">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Princess Leonor
+            A poised, responsible, and thoughtful young leader preparing to inspire and serve her country with grace.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Justin Bieber" data-correct-answer="ESFP">
+    <img src="jb.jpg" alt="Justin Bieber">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Justin Bieber
+            A talented, passionate, and resilient artist who connects deeply with fans through his music and personal growth.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess his MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'INTJ')">INTJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebrity-card" data-celebrity="Ariana Grande" data-correct-answer="ESFJ">
+    <img src="ariana.jpg" alt="Ariana Grande">
+    <div class="content-wrapper">
+        <div class="description-text">
+            <p>Ariana Grande
+            A powerful, talented, and empathetic singer who uses her voice and creativity to inspire and uplift fans worldwide.</p>
+        </div>
+        <div class="question-container">
+            <h3>Guess her MBTI type</h3>
+            <div class="options-grid">
+                <button class="option-button" onclick="selectAnswer(this, 'ENFP')">ENFP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+                <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+<div id="result-screen">
+  <h2>Quiz Complete!</h2>
+  <p id="p1">Your Score:</p>
+  <div id="score-display"></div>
+  <p id="feedback-text"></p>
+
+
+  <div style="margin-top:30px; display:flex; justify-content:center; gap:250px;">
+    <button id="play-again-btn" class="nav-button" onclick="playAgain()">Play Again</button>
+    <button id="exit-btn" class="nav-button" onclick="window.location.href='../all game layout/game.html#card2';">Exit</button>
+  </div>
+</div>
+
+
+
+        <div class="navigation-buttons">
+            <button id="prev-button" class="nav-button" onclick="changeQuestion(-1)" disabled>Previous</button>
+            <button id="next-button" class="nav-button" onclick="changeQuestion(1)">Next</button>
+        </div>
+    </div>
+
+    
+
+
+<div class="fixed-bar">
+  <div class="bar-left">Guess the Celebrity's MBTI</div>
+  <div class="bar-right">
+
+  
+     <span class="icon"><i class="fas fa-home"
+          onclick="window.location.href='../all game layout/game.html#card2';"></i></span>
+    
+    <span class="icon" id="settingsBtn"><i class="fas fa-cog"></i></span>
+  </div>
+</div>
+
+
+<div id="settingsBox" class="settings-box">
+  <div class="settings-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="margin-left: 20px;">Settings</h3>
+    <button id="closeSettings">✖</button>
+  </div>
+
+   <div class="dark-mode-section">
+  <label class="switch">
+    <input type="checkbox" id="darkModeToggle">
+    <span class="slider"></span>
+  </label>
+  <span class="dark-mode-text">Dark Mode</span>
+</div>
+  <div id="pageNumbers" class="page-grid"></div>
+
+
+
+</div>
+
+    <script src="Celebrities.js"></script>
+</body>
+</html>
+

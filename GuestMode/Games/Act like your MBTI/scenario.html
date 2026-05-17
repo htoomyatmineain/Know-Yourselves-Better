@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Act like your MBTI!</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="scenario.css">
+</head>
+<body>
+  <main>
+    <div class="container" id="gameContainer">
+      <div class="intro">
+        <input id="mbtiInput" class="mbti-input" placeholder="Enter your MBTI type (e.g., INFJ, ENTP)" />
+        <button class="btn" onclick="startGame()">Let's start the first scenario</button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <b><div>Act like your MBTI!</div></b>
+    <div>
+    <i class="fa fa-home"
+      onclick="window.location.href='../all game layout/game.html#card1';"></i>
+     
+      <i class="fa fa-cog" onclick="toggleSettings()"></i>
+    </div>
+  </footer>
+
+
+<div style="position:relative; display:inline-block;">
+  <div class="settings-panel" id="settingsPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <p style="margin:0;">Settings Menu</p>
+      <span style="cursor:pointer; font-weight:bold; font-size:18px;" onclick="closeSettings()">×</span>
+    </div>
+
+   <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+  <label class="switch">
+    <input type="checkbox" id="darkModeSwitch" onchange="toggleDarkMode()">
+    <span class="slider round"></span>
+  </label>
+  <span style="font-size:14px; font-weight:600;">Dark Mode</span>
+</div>
+
+
+  
+    <div id="pageNavContainer" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:12px;"></div>
+   
+  </div>
+</div>
+<script src="scenario.js"></script>
+</body>
+</html>

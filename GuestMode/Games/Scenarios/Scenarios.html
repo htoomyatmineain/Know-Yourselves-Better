@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI Problem-Solving Scenarios</title>
+  <link rel="stylesheet" href="Scenarios.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="quiz-container">
+    <h1>Guess the MBTI from the Scenario</h1>
+    <p id="question-counter">Question 1 of 10</p>
+
+   
+    <div id="quiz-scenarios">
+      <div class="scenario-card active" data-correct-answer="ESTJ">
+        <div class="scenario-text">
+          <p>A group project is falling behind schedule. The person takes charge, assigning roles and creating a
+            detailed timeline for everyone to follow, making sure all tasks are completed efficiently.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-card" data-correct-answer="ENFP">
+        <div class="scenario-text">
+          <p>During a brainstorming session, the person notices the mood is tense. They suggest a quick break to let
+            everyone share their feelings, ensuring team harmony before returning to the task with renewed energy.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'INTJ')">INTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESFP')">ESFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENFP')">ENFP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="INTP">
+        <div class="scenario-text">
+          <p>Faced with a complex puzzle, this individual retreats to a quiet space. They systematically break down the
+            problem into its smallest parts, analyzing each piece to find the most logical and efficient solution.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESFJ')">ESFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ISFP">
+        <div class="scenario-text">
+          <p>When a friend is upset, the person doesn't offer advice. Instead, they sit quietly and listen, offering a
+            comforting hug and showing empathy to help their friend feel heard and understood.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'INTJ')">INTJ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ISTP">
+        <div class="scenario-text">
+          <p>When an unexpected problem arises, the person immediately looks for a practical, hands-on solution. They
+            don't worry about the "why" but instead focus on using the tools at their disposal to fix it quickly.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'INFJ')">INFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISTP')">ISTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ENTJ">
+        <div class="scenario-text">
+          <p>When a company system is inefficient, this person sees the big picture. They create a new, long-term
+            strategy and a detailed plan to redesign the system, predicting and preparing for future challenges.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'INFP')">INFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENTJ')">ENTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISTJ')">ISTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESTP')">ESTP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ENFJ">
+        <div class="scenario-text">
+          <p>During a difficult team meeting, the individual takes the lead by sharing a heartfelt story about a past
+            success. They rally the team's spirits and inspire them to work together towards a common goal.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'ENFJ')">ENFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESTJ')">ESTJ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ISFJ">
+        <div class="scenario-text">
+          <p>This person notices a coworker is struggling with a task they've done before. They quietly offer help,
+            guiding the coworker step-by-step and ensuring they feel supported without drawing attention to their
+            difficulties.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'ISTJ')">ISTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISFJ')">ISFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESTP')">ESTP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ISTJ">
+        <div class="scenario-text">
+          <p>When planning a weekend trip, the person focuses on every detail: booking flights, reserving hotels, and
+            creating a minute-by-minute itinerary. They find comfort in the structure and certainty of a well-organized
+            plan.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'INFP')">INFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ISTJ')">ISTJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'INFJ')">INFJ</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENFP')">ENFP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenario-card" data-correct-answer="ESTP">
+        <div class="scenario-text">
+          <p>A social event is too quiet. This person starts talking to strangers, tells a joke to a small group, and
+            gets people laughing and interacting. They thrive on the spontaneous energy of the moment.</p>
+        </div>
+        <div class="question-container">
+          <h3>Which MBTI type is this?</h3>
+          <div class="options-grid">
+            <button class="option-button" onclick="selectAnswer(this, 'ISFP')">ISFP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ENTP')">ENTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'ESTP')">ESTP</button>
+            <button class="option-button" onclick="selectAnswer(this, 'INTP')">INTP</button>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+    
+  
+    <div id="result-screen">
+      <h2>Quiz Complete!</h2>
+      <p>Your Score:</p>
+      <div id="score-display"></div>
+      <p id="feedback-text"></p>
+
+     
+      <div style="margin-top:30px; display:flex; justify-content:center; gap:250px;">
+        <button id="play-again-btn" class="nav-button" onclick="playAgain()">Play Again</button>
+        <button id="exit-btn" class="nav-button"
+          onclick="window.location.href='../all game layout/game.html#card3';">Exit</button>
+      </div>
+    </div>
+
+
+
+
+    
+    <div class="navigation-buttons">
+      <button id="prev-button" class="nav-button" onclick="changeQuestion(-1)" disabled>Previous</button>
+      <button id="next-button" class="nav-button" onclick="changeQuestion(1)">Next</button>
+    </div>
+  </div>
+
+  
+  <div class="fixed-bar">
+    <b>
+      <div class="bar-left">Guess the MBTI from the Scenario</div>
+    </b>
+    <div class="bar-right">
+      <button class="icon"><i class="fas fa-home"
+          onclick="window.location.href='../all game layout/game.html#card3';"></i></button>
+      <button class="icon" id="settingsBtn"><i class="fas fa-cog"></i></button>
+    </div>
+  </div>
+
+  
+  <div id="settingsBox" class="settings-box">
+  
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="margin-left: 20px;">Settings</h3>
+      <button id="closeSettings" style="cursor:pointer; font-size:16px; background:none; border:none;">✖</button>
+    </div>
+
+
+    <div style="display: flex; justify-content: flex-start; margin: 12px 0 0 20px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider round"></span>
+        </label>
+        <span style="font-size:14px; font-weight:600;">Dark Mode</span>
+      </div>
+    </div>
+
+
+    <div id="pageNumbers" class="page-grid" style="margin-top:12px;"></div>
+  </div>
+
+  <script src="Scenarios.js"></script>
+</body>
+
+</html>
